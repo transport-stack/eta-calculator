@@ -1003,21 +1003,3 @@ if __name__ == '__main__':
     # get_all_buses_coming_on_given_stop(469)
     # get_vehicle_agency('DL1PC5335')
     # get_vehicle_color('DL1PC5335')
-
-# emptied bus details in 0.0008401870727539062
-# logger_main - 12-Jan-23 14:51:28 - INFO - emptied bus etas in 0.0005600452423095703
-
-# With INDEX
-# processed pb for 3264 buses in 42.415589809417725
-# logger_main - 12-Jan-23 14:52:16 - INFO - inserted bus details in 5.930917024612427
-# logger_main - 12-Jan-23 14:52:17 - INFO - deleted bus etas in 0.5743489265441895
-# logger_main - 12-Jan-23 14:52:19 - INFO - inserted bus etas in 2.510442018508911
-# Page loading - ~287 ms
-
-
-# Without INDEX
-# processed pb for 3212 buses in 32.27326583862305
-# logger_main - 12-Jan-23 15:52:01 - INFO - inserted bus details in 3.6805880069732666
-# logger_main - 12-Jan-23 15:52:02 - INFO - deleted bus etas in 0.6009998321533203
-# logger_main - 12-Jan-23 15:52:03 - INFO - inserted bus etas in 1.852660894393921
-# Page loading - ~370 ms
