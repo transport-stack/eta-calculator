@@ -419,6 +419,7 @@ def get_vehicle_etas(vehicle_id, with_stops=True):
         if with_stops:
             v['upcoming_stop_name'] = get_stop_details(v['upcoming_stop_id'])[2]
         v['route_long_name'] = get_route_long_name(v['route_id'], get_routes_all())
+        v['vehicle_timestamp'] = int(vehicle_details[0]['timestamp'])
     return vehicle_etas
 
 
@@ -909,7 +910,7 @@ def make_etas_resp(buses, current_time):
         if time_diff < drop_time:
             etas.append(
                 {'ac': get_ac_from_color(b['color']), 'agency': b['agency'], 'color': b['color'], 'eta': b['eta'],
-                 'vehicle_id': b['vehicle_id'], 'timestamp': f'{int(time_diff / 60)} mins ago'})
+                 'vehicle_id': b['vehicle_id'], 'timestamp': b['timestamp']})
         else:
             logger.info(f'dropped {b}')
     return etas

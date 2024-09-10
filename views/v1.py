@@ -10,7 +10,7 @@ from modules.logger_main import make_vehicle_log_from_exception
 from modules.utils import get_all_buses_coming_on_given_stop, get_stop_details, make_buses_response, \
     make_static_response, get_stops, get_map, get_vehicle_details, get_table_data, get_vehicle_etas, \
     get_vehicle_details_on_a_route, get_all_buses_coming_on_given_stops, get_merged_data, \
-    get_all_routes_given_partial_name
+    get_all_routes_given_partial_name, get_current_time
 
 blueprint = Blueprint('views_v1', __name__, template_folder='templates')
 
@@ -110,6 +110,7 @@ def all_rt_buses_data():
 @ns.route('/v1/bus/etas')
 class GetBusETA(Resource):
     @api.param('vehicle_id', 'The ID of the bus vehicle', required=True)
+    @api.param('vehicle_id', 'The ID of the bus vehicle', example='DL1PC8355, DL1PC9500', required=True)
     @api.doc(params={'x-api-key': {'in': 'header', 'description': 'API Key', 'required': True}})
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
@@ -140,6 +141,7 @@ bus_eta_model = api.model('BusETA', {
 @ns.route('/v1/stop/etas')
 class GetBusesETA(Resource):
     @api.param('stop_id', 'The ID of the bus stop from GTFS.')
+    @api.param('stop_id', 'The ID of the bus stop from GTFS', example='469')
     @api.doc(params={'x-api-key': {'in': 'header', 'description': 'API Key', 'required': True}})
     @api.response(200, 'Success')
     @api.response(400, 'Validation Error')
@@ -179,10 +181,10 @@ class GetBusesETA(Resource):
         next_stop_name = stop_details.next_stop_name
         stops_resp = {
             'name': stop_name,
-            'next_stop': 'Towards ' + next_stop_name,
-            'updated_at': update_time,
+            'next_stop': next_stop_name,
+            'updated_at': get_current_time(True),
             'refresh_time': refresh_time,
-            'update_time': update_time
+            'update_time': get_current_time(True)
         }
 
         buses_ = make_buses_response(buses)
