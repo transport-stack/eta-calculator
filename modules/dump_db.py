@@ -3,8 +3,8 @@ import sys
 
 from db_models import engine_pb_ro
 
-sys.path.insert(0, '/home/dev/websites/pis_v2/')
-sys.path.insert(0, '/home/dev/apps/pis_v2/')
+sys.path.insert(0, '/home/ubuntu/websites/pis_v2/')
+sys.path.insert(0, '/home/ubuntu/apps/pis_v2/')
 
 from utils import *
 from env_main import DB_PATH_REALTIME, DB_PATH_REALTIME_TEMP, NEXT_TRIP_URL, CALCULATE_NEXT_TRIP

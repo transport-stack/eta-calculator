@@ -7,8 +7,8 @@ import requests
 import env_main
 from env_main import SEGMENT_SPEED_URL
 
-sys.path.insert(0, 'home/dev/websites/pis_v2/modules')
-sys.path.insert(0, '/home/dev/apps/pis_v2/modules')
+sys.path.insert(0, 'home/ubuntu/websites/pis_v2/modules')
+sys.path.insert(0, '/home/ubuntu/apps/pis_v2/modules')
 # sys.path.insert(0, '/Users/andhi/Documents/ChartrNew/pis_v2')
 
 import datetime

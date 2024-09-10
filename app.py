@@ -1,9 +1,9 @@
 import sys
 
-sys.path.insert(0, 'home/dev/websites/pis_v2/modules')
-sys.path.insert(0, 'home/dev/apps/pis_v2/modules')
-sys.path.insert(0, 'home/dev/websites/pis_v2/views')
-sys.path.insert(0, 'home/dev/apps/pis_v2/views')
+sys.path.insert(0, 'home/ubuntu/websites/pis_v2/modules')
+sys.path.insert(0, 'home/ubuntu/apps/pis_v2/modules')
+sys.path.insert(0, 'home/ubuntu/websites/pis_v2/views')
+sys.path.insert(0, 'home/ubuntu/apps/pis_v2/views')
 
 from flask import render_template
 

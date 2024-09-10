@@ -1,7 +1,7 @@
 import sys
 
-sys.path.insert(0, '/home/dev/websites/pis_v2')
-sys.path.insert(0, '/home/dev/apps/pis_v2')
+sys.path.insert(0, '/home/ubuntu/websites/pis_v2')
+sys.path.insert(0, '/home/ubuntu/apps/pis_v2')
 
 import requests
 from google.transit import gtfs_realtime_pb2

@@ -1,7 +1,7 @@
 import sys
 
-sys.path.insert(0, '/home/dev/websites/pis_v2/')
-sys.path.insert(0, '/home/dev/apps/pis_v2/')
+sys.path.insert(0, '/home/ubuntu/websites/pis_v2/')
+sys.path.insert(0, '/home/ubuntu/apps/pis_v2/')
 # sys.path.insert(0, '/Users/andhi/Documents/ChartrNew/pis_v2')
 
 import sqlalchemy as sa
