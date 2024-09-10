@@ -14,7 +14,7 @@ from modules.utils import get_all_buses_coming_on_given_stop, get_stop_details, 
 
 blueprint = Blueprint('views_v1', __name__, template_folder='templates')
 
-api = Api(blueprint, title="ETA calculator", version="1.0", description="ETA calculator endpoints")
+api = Api(blueprint, doc='/swagger-ui', title="ETA calculator", version="1.0", description="ETA calculator endpoints")
 
 ns = api.namespace('api', description='ETA calculator end points for bus and stops')
 
