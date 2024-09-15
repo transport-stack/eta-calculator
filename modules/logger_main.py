@@ -7,8 +7,8 @@ import sys
 from pythonjsonlogger import jsonlogger
 from dotenv import load_dotenv
 
-LOG_FILE_NAME = str(os.getenv("LOG_FILE_NAME"))
-file_handler = logging.FileHandler(filename=LOG_FILE_NAME)
+# LOG_FILE_NAME = str(os.getenv("LOG_FILE_NAME"))
+# file_handler = logging.FileHandler(filename=LOG_FILE_NAME)
 
 # LOG_FILE_NAME_OVERWRITE = f"logs/w_{LOG_FILE_NAME}"
 # file_handler_overwrite_mode = logging.FileHandler(filename=LOG_FILE_NAME_OVERWRITE, mode='w')
@@ -47,9 +47,9 @@ logger = logging.getLogger('django')
 logHandler = logging.StreamHandler(sys.stdout)
 formatter = jsonlogger.JsonFormatter()
 logHandler.setFormatter(formatter)
-file_handler.setFormatter(formatter)
+# file_handler.setFormatter(formatter)
 logger.addHandler(logHandler)
-logger.addHandler(file_handler)
+# logger.addHandler(file_handler)
 # logger.addHandler(file_handler_overwrite_mode)
 
 logger.setLevel(logging_level)
