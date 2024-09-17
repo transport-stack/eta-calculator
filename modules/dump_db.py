@@ -89,7 +89,6 @@ def process_proto_buffer_entity(entity, current_time, vehicle_next_route_name, r
             try:
                 # vehicle_next_route_name = get_vehicle_next_trip(vehicle_id, vehicle_route_long_name)
                 if vehicle_next_route_name is not None:  # For Next Trip
-                    print(vehicle_id, vehicle_next_route_name)
                     if len(upcoming_stops_etas) > 0:
                         vehicle_current_stop_terminal_stop_eta = upcoming_stops_etas[
                             -1]  # TODO : This list is empty, hence exception
