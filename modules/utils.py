@@ -338,7 +338,7 @@ def get_vehicle_details_on_a_route(route_long_name, call_from_bot=False, seconds
             .where(bus_eta_table.c.route_id == route_id)
         )
         dets = execute_query(engine_realtime_ro, query, True)
-        print(dets)
+        # print(dets)
         result_dict = {}
 
         for entry in dets:
@@ -665,7 +665,6 @@ def get_route_segment_speeds(route_id, nearest_stop_idx, stops_count, segment_sp
 def calc_eta(distance, avg_bus_ms):
     # m_dist = distance * 1000
     eta = round((distance / avg_bus_ms) * 60)
-    print(eta, distance, avg_bus_ms)
     return max(1, eta)
 
 
