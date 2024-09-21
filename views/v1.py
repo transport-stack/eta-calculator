@@ -119,18 +119,21 @@ class GetBusETA(Resource):
     def get(self):
         """Fetches ETA of a specific bus vehicle"""
         api_key = request.headers.get('x-api-key')
-        if api_key != X_API_KEY:
+        if api_key not in X_API_KEY:
             return make_response(jsonify({'message': 'Unauthorized: Invalid API key'}), 401)
 
         args = request.args
         vehicle_id = args.get('vehicle_id')
         if not vehicle_id:
-            return make_response(jsonify({'message': "vehicle_id is required"}), 400)
+            return make_response(jsonify({'message': "vehicle_id is required"}), 400, {'ContentType': 'application/json'})
 
         vehicle_etas = get_vehicle_etas(vehicle_id)
-
-        # Return the response with valid JSON
-        return make_response(jsonify({"data": vehicle_etas, 'message': 'success', 'description': ''}), 200)
+        if vehicle_etas:
+            resp = {"data": vehicle_etas, 'message': 'success', 'description': ''}
+            return make_response(jsonify(resp), 200)
+        else:
+            resp = {"data": [], 'message': 'success', 'description': 'vehicle_id not found'}
+            return make_response(jsonify(resp), 400, {'ContentType': 'application/json'})
 
 
 bus_eta_model = api.model('BusETA', {
@@ -150,7 +153,7 @@ class GetBusesETA(Resource):
         """Fetches ETA on a specific bus stop"""
 
         api_key = request.headers.get('x-api-key')
-        if api_key != X_API_KEY:
+        if api_key not in X_API_KEY:
             return make_response(jsonify({'message': 'Unauthorized: Invalid API key'}), 401)
 
         stop_id = request.args.get('stop_id')
@@ -177,7 +180,7 @@ class GetBusesETA(Resource):
                 },
                 "buses": []
             }
-            return json.dumps(resp), 400, {'ContentType': 'application/json'}
+            return make_response(jsonify(resp), 400, {'ContentType': 'application/json'})
         next_stop_name = stop_details.next_stop_name
         stops_resp = {
             'name': stop_name,

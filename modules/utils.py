@@ -408,19 +408,22 @@ def get_vehicle_details_on_a_route_v2(route_long_name, call_from_bot=False, seco
 
 
 def get_vehicle_etas(vehicle_id, with_stops=True):
-    query = bus_details_table.select().where(bus_details_table.c.vehicle_id == vehicle_id)
-    vehicle_details = execute_query(engine_realtime_ro, query, True)
-    # route_id = [x['route_id'] for x in vehicle_details if x['location_next_stop_idx'] > 0][0]
-    route_id = vehicle_details[0]['route_id']
-    query = bus_eta_table.select().where(bus_eta_table.c.vehicle_id == vehicle_id).where(
-        bus_eta_table.c.route_id == route_id)
-    vehicle_etas = execute_query(engine_realtime_ro, query, True)
-    for v in vehicle_etas:
-        if with_stops:
-            v['upcoming_stop_name'] = get_stop_details(v['upcoming_stop_id'])[2]
-        v['route_long_name'] = get_route_long_name(v['route_id'], get_routes_all())
-        v['vehicle_timestamp'] = int(vehicle_details[0]['timestamp'])
-    return vehicle_etas
+    try:
+        query = bus_details_table.select().where(bus_details_table.c.vehicle_id == vehicle_id)
+        vehicle_details = execute_query(engine_realtime_ro, query, True)
+        # route_id = [x['route_id'] for x in vehicle_details if x['location_next_stop_idx'] > 0][0]
+        route_id = vehicle_details[0]['route_id']
+        query = bus_eta_table.select().where(bus_eta_table.c.vehicle_id == vehicle_id).where(
+            bus_eta_table.c.route_id == route_id)
+        vehicle_etas = execute_query(engine_realtime_ro, query, True)
+        for v in vehicle_etas:
+            if with_stops:
+                v['upcoming_stop_name'] = get_stop_details(v['upcoming_stop_id'])[2]
+            v['route_long_name'] = get_route_long_name(v['route_id'], get_routes_all())
+            v['vehicle_timestamp'] = int(vehicle_details[0]['timestamp'])
+        return vehicle_etas
+    except Exception as e:
+        return {}
 
 
 def get_ac_from_color(color):
