@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 # file_handler_overwrite_mode = logging.FileHandler(filename=LOG_FILE_NAME_OVERWRITE, mode='w')
 
 load_dotenv('.env')
-LOGGING_LEVEL = os.getenv('LOGGING_LEVEL')
+LOGGING_LEVEL = os.getenv('LOGGING_LEVEL', 'INFO')
 
 # set logging level
 logging_level = logging.INFO

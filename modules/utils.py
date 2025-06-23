@@ -1,5 +1,6 @@
 import ast
 import sys
+import os
 
 import folium as folium
 import requests
@@ -28,7 +29,13 @@ from modules.db_models import static_frequency_table, engine_static, engine_real
 from modules.db_operations import insert_into_table, execute_query, upsert_bus_details_table
 from modules.logger_main import logger, make_vehicle_log_from_exception
 
-all_fleet_df = pd.read_csv('./data/static/all_fleet.csv')
+try:
+    _current_dir = os.path.dirname(os.path.abspath(__file__))
+    _fleet_csv_path = os.path.join(_current_dir, '..', 'data', 'static', 'all_fleet.csv')
+    all_fleet_df = pd.read_csv(_fleet_csv_path)
+except FileNotFoundError:
+    logger.warning(f"Could not find fleet data at {_fleet_csv_path}. Continuing with empty data.")
+    all_fleet_df = pd.DataFrame(columns=['vehicle_id', 'agency', 'color'])
 drop_time = env_main.DROP_TIME
 max_eta = env_main.MAX_ETA
 min_eta = env_main.MIN_ETA
