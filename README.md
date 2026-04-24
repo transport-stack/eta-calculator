@@ -23,7 +23,7 @@ It integrates with Elastic APM for performance monitoring, which can be configur
 1. **Clone the repository:**
 
    ```bash
-   git clone https://gitlab.com/dts3943729/eta-calculator.git
+   git clone https://github.com/transport-stack/eta-calculator.git
    cd eta-calculator
    ```
 
