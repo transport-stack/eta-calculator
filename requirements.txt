@@ -31,7 +31,7 @@ SQLAlchemy==1.4.7
 typing_extensions==4.6.3
 tzdata==2023.3
 urllib3==2.0.2
-Werkzeug==2.3.4
+Werkzeug==3.1.8
 zope.event==5.0
 zope.interface==6.1
 pytest==7.4.2
